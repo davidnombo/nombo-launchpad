@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nombo Launchpad — Agentic Operator Quest</title>
+  <meta name="description" content="A gamified first-month onboarding journey for new Nombo users: learn, integrate, build, automate, evangelize, train." />
+  <style>
+    :root{
+      --bg:#07111f; --bg2:#0b1730; --card:#101f3a; --card2:#142846; --ink:#edf6ff; --muted:#9fb3c8;
+      --line:rgba(255,255,255,.12); --cyan:#49d7ff; --violet:#9c7cff; --green:#53f3a5; --gold:#ffd166; --pink:#ff6fb1; --red:#ff7068;
+      --shadow:0 24px 80px rgba(0,0,0,.38); --radius:24px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 20% -10%,rgba(73,215,255,.24),transparent 34%),radial-gradient(circle at 86% 0%,rgba(156,124,255,.28),transparent 30%),linear-gradient(180deg,var(--bg),#050914 72%);color:var(--ink);line-height:1.45;min-height:100vh}
+    a{color:inherit}.wrap{width:min(1180px,calc(100% - 32px));margin:auto}.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(7,17,31,.72);border-bottom:1px solid var(--line)}
+    .navin{display:flex;align-items:center;justify-content:space-between;padding:14px 0}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-.03em}.logo{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 12px 38px rgba(73,215,255,.22)}
+    .navlinks{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.navlinks a{font-size:13px;text-decoration:none;color:var(--muted);padding:8px 11px;border-radius:999px}.navlinks a:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+    .hero{padding:72px 0 34px}.grid{display:grid;grid-template-columns:1.04fr .96fr;gap:28px;align-items:center}.kicker{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid rgba(73,215,255,.28);background:rgba(73,215,255,.08);border-radius:999px;color:#bff2ff;font-weight:800;font-size:13px}.hero h1{font-size:clamp(42px,7vw,82px);line-height:.92;margin:20px 0 18px;letter-spacing:-.075em}.hero p{font-size:19px;color:var(--muted);max-width:690px}.cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}.btn{border:0;border-radius:16px;padding:14px 18px;font-weight:900;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:10px}.primary{background:linear-gradient(135deg,var(--green),var(--cyan));color:#04101a}.secondary{background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--ink)}
+    .phone{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:34px;padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}.phone:before{content:"";position:absolute;inset:-60px;background:radial-gradient(circle,rgba(83,243,165,.17),transparent 42%);pointer-events:none}.screen{position:relative;border-radius:24px;background:#071426;border:1px solid rgba(255,255,255,.1);padding:18px;overflow:hidden}.challenge{display:flex;justify-content:space-between;gap:12px;padding:14px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid var(--line);margin-bottom:12px}.challenge b{display:block}.xp{font-weight:900;color:var(--gold)}.progress{height:12px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin:14px 0}.bar{height:100%;width:43%;background:linear-gradient(90deg,var(--green),var(--cyan),var(--violet));border-radius:99px;transition:.4s}.avatar{height:190px;border-radius:24px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,rgba(73,215,255,.25),transparent 34%),linear-gradient(135deg,#12294a,#120d2d);border:1px solid var(--line);font-size:72px}.spark{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}
+    section{padding:36px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:18px}.section-head h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.045em;margin:0}.section-head p{color:var(--muted);max-width:620px;margin:6px 0 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.16)}.card h3{margin:0 0 8px;font-size:20px}.card p,.card li{color:var(--muted)}.pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:900;letter-spacing:.03em;text-transform:uppercase;color:#06111c;background:var(--green);border-radius:999px;padding:7px 10px;margin-bottom:12px}.pill.purple{background:var(--violet);color:white}.pill.gold{background:var(--gold)}.pill.cyan{background:var(--cyan)}.pill.pink{background:var(--pink);color:white}
+    .path{display:grid;grid-template-columns:repeat(7,minmax(170px,1fr));gap:13px;overflow-x:auto;padding-bottom:8px}.level{min-height:236px;position:relative}.level .num{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-weight:1000;background:rgba(255,255,255,.1);border:1px solid var(--line);margin-bottom:12px}.level.active{outline:2px solid rgba(83,243,165,.55)}.level small{color:var(--muted);display:block;margin-top:8px}.badgewall{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.badge{border-radius:20px;padding:17px;background:rgba(255,255,255,.06);border:1px solid var(--line);text-align:center;position:relative;overflow:hidden}.badge .medal{font-size:34px;display:block;margin-bottom:8px}.badge.locked{filter:saturate(.35);opacity:.58}.badge.done{border-color:rgba(83,243,165,.5);background:rgba(83,243,165,.08)}
+    .questgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}.quests{display:grid;gap:12px}.quest{display:flex;gap:13px;align-items:flex-start;padding:14px;border:1px solid var(--line);background:rgba(255,255,255,.055);border-radius:18px}.quest input{width:22px;height:22px;accent-color:#53f3a5;margin-top:2px}.quest label{cursor:pointer}.quest strong{display:block}.quest span{display:block;color:var(--muted);font-size:14px}.quest.done{background:rgba(83,243,165,.1);border-color:rgba(83,243,165,.35)}
+    .dashboard{position:sticky;top:84px}.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:14px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid var(--line)}.stat b{display:block;font-size:24px}.stat span{font-size:12px;color:var(--muted)}.meter{margin-top:15px}.track{height:18px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--cyan),var(--violet));transition:.35s}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--muted);border-radius:999px;padding:9px 12px;font-weight:800;cursor:pointer}.tab.on{background:var(--ink);color:#07111f}.hidden{display:none!important}
+    .duo{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.timeline{display:grid;gap:12px}.step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}.dot{width:42px;height:42px;border-radius:16px;background:rgba(73,215,255,.12);border:1px solid rgba(73,215,255,.3);display:grid;place-items:center;font-weight:1000}.footer{padding:40px 0 70px;color:var(--muted);text-align:center}.toast{position:fixed;right:18px;bottom:18px;padding:14px 16px;border-radius:18px;background:#effff8;color:#06111c;font-weight:900;box-shadow:var(--shadow);transform:translateY(120px);transition:.3s;z-index:99}.toast.show{transform:translateY(0)}
+    @media(max-width:960px){.grid,.questgrid,.duo{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.badgewall{grid-template-columns:repeat(3,1fr)}.dashboard{position:relative;top:auto}.navlinks{display:none}}@media(max-width:640px){.cards,.badgewall{grid-template-columns:1fr}.hero{padding-top:42px}.statrow{grid-template-columns:1fr}.hero h1{font-size:45px}}
+  </style>
+</head>
+<body>
+  <!-- NOMBO-LAUNCHPAD-MARKER-v1 -->
+  <nav class="nav"><div class="wrap navin"><div class="brand"><div class="logo">🚀</div><span>Nombo Launchpad</span></div><div class="navlinks"><a href="#levels">Levels</a><a href="#quests">Quests</a><a href="#badges">Badges</a><a href="#trainer">Trainer Track</a></div></div></nav>
+
+  <header class="hero wrap">
+    <div class="grid">
+      <div>
+        <span class="kicker">🎮 First 30 Days • Agentic Operator Quest</span>
+        <h1>Nombo challenges you to become agentic.</h1>
+        <p>A Duolingo-style onboarding skeleton for turning a new client from curious beginner into Nombo Evangelist, Builder, Trainer, and eventually Guru.</p>
+        <div class="cta"><a class="btn primary" href="#quests">Start today’s quests</a><a class="btn secondary" href="#levels">See the 7-level ladder</a></div>
+      </div>
+      <div class="phone" aria-label="App-style preview"><div class="screen">
+        <div class="challenge"><div><b>Daily Challenge</b><span style="color:var(--muted)">Connect one integration + create one artifact</span></div><div class="xp">+80 XP</div></div>
+        <div class="progress"><div class="bar" id="heroBar"></div></div>
+        <div class="avatar"><span class="spark">🤖✨</span></div>
+        <div class="challenge" style="margin-top:12px"><div><b>Next badge</b><span style="color:var(--muted)">GitHub Pathfinder</span></div><div>2/5</div></div>
+      </div></div>
+    </div>
+  </header>
+
+  <section class="wrap" id="levels">
+    <div class="section-head"><div><h2>The 7-level Nombo maturity ladder</h2><p>Each level has behaviors, proof-of-work, badges, and prompts. Level 4 is the referral moment. Level 6 is where users can train others.</p></div></div>
+    <div class="path">
+      <article class="card level"><div class="num">1</div><span class="pill cyan">Curious</span><h3>Beginner</h3><p>Understands what an agent is and gets first wins with explanations, lists, drafts, and summaries.</p><small>Proof: complete 10 starter quests.</small></article>
+      <article class="card level"><div class="num">2</div><span class="pill">Assisted</span><h3>Daily User</h3><p>Uses Nombo for everyday work: plans, emails, comparisons, documents, and decisions.</p><small>Proof: complete 25 useful tasks.</small></article>
+      <article class="card level"><div class="num">3</div><span class="pill purple">Operator</span><h3>Outcome Seeker</h3><p>Requests finished artifacts: reports, spreadsheets, prototypes, websites, and workflows.</p><small>Proof: create 5 deliverables.</small></article>
+      <article class="card level active"><div class="num">4</div><span class="pill gold">Evangelist</span><h3>Recommender</h3><p>Has shareable wins and naturally shows Nombo to friends, coworkers, or clients.</p><small>Proof: share 3 public wins.</small></article>
+      <article class="card level"><div class="num">5</div><span class="pill pink">Builder</span><h3>Power User</h3><p>Builds sites, automations, GitHub repos, dashboards, content engines, and repeatable systems.</p><small>Proof: 3 workflows + 2 automations.</small></article>
+      <article class="card level"><div class="num">6</div><span class="pill cyan">Trainer</span><h3>Workflow Coach</h3><p>Can help beginners complete setup, integrations, first projects, and early automations.</p><small>Proof: onboard 3 new users.</small></article>
+      <article class="card level"><div class="num">7</div><span class="pill">Guru</span><h3>Consultant</h3><p>Creates services, workshops, starter kits, skills, and vertical-specific Nombo systems.</p><small>Proof: launch a repeatable offer.</small></article>
+    </div>
+  </section>
+
+  <section class="wrap" id="quests">
+    <div class="section-head"><div><h2>Today’s quest board</h2><p>Skeleton checklist mechanics: tap quests, earn XP, unlock badges, and move from assisted user to evangelist.</p></div></div>
+    <div class="questgrid">
+      <div>
+        <div class="tabs" role="tablist"><button class="tab on" data-filter="all">All</button><button class="tab" data-filter="setup">Setup</button><button class="tab" data-filter="build">Build</button><button class="tab" data-filter="share">Evangelize</button><button class="tab" data-filter="train">Train</button></div>
+        <div class="quests" id="questList">
+          <div class="quest" data-cat="setup" data-xp="20"><input type="checkbox"><label><strong>Ask Nombo to explain agents in plain English</strong><span>Starter quest • +20 XP</span></label></div>
+          <div class="quest" data-cat="setup" data-xp="40"><input type="checkbox"><label><strong>Complete one connected-account integration</strong><span>Integration quest • +40 XP</span></label></div>
+          <div class="quest" data-cat="setup" data-xp="30"><input type="checkbox"><label><strong>Save your preferred working style to memory</strong><span>Personalization quest • +30 XP</span></label></div>
+          <div class="quest" data-cat="build" data-xp="60"><input type="checkbox"><label><strong>Publish your first GitHub Pages sandbox</strong><span>Builder quest • +60 XP</span></label></div>
+          <div class="quest" data-cat="build" data-xp="50"><input type="checkbox"><label><strong>Create one public prototype or polished document</strong><span>Artifact quest • +50 XP</span></label></div>
+          <div class="quest" data-cat="build" data-xp="70"><input type="checkbox"><label><strong>Schedule your first recurring report</strong><span>Automation quest • +70 XP</span></label></div>
+          <div class="quest" data-cat="share" data-xp="80"><input type="checkbox"><label><strong>Share three “Nombo made this” wins</strong><span>Evangelist quest • +80 XP</span></label></div>
+          <div class="quest" data-cat="train" data-xp="100"><input type="checkbox"><label><strong>Help another beginner complete their first 10 quests</strong><span>Trainer quest • +100 XP</span></label></div>
+        </div>
+      </div>
+      <aside class="card dashboard">
+        <span class="pill gold">Progress</span><h3>Your Launchpad Stats</h3>
+        <div class="statrow"><div class="stat"><b id="xp">0</b><span>XP earned</span></div><div class="stat"><b id="done">0</b><span>quests done</span></div><div class="stat"><b id="level">1</b><span>current level</span></div></div>
+        <div class="meter"><div style="display:flex;justify-content:space-between;margin-bottom:7px"><b>Level progress</b><span id="pct">0%</span></div><div class="track"><div class="fill" id="fill"></div></div></div>
+        <p style="color:var(--muted);margin-top:16px">Next unlock: <b style="color:var(--ink)">Nombo Evangelist</b> after you create and share repeatable proof-of-work.</p>
+        <button class="btn primary" style="width:100%;justify-content:center;margin-top:8px" id="reset">Reset demo</button>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap" id="badges">
+    <div class="section-head"><div><h2>Badge wall</h2><p>Badges turn abstract agent skills into visible milestones. These are placeholders for the full 500-item curriculum.</p></div></div>
+    <div class="badgewall">
+      <div class="badge done"><span class="medal">🧭</span><b>Agent Curious</b><br><small>First prompt completed</small></div>
+      <div class="badge"><span class="medal">🔌</span><b>Integrator</b><br><small>Connect accounts</small></div>
+      <div class="badge"><span class="medal">🌐</span><b>Page Publisher</b><br><small>Live website online</small></div>
+      <div class="badge"><span class="medal">⏰</span><b>Automator</b><br><small>Recurring task live</small></div>
+      <div class="badge locked"><span class="medal">📣</span><b>Evangelist</b><br><small>3 shareable wins</small></div>
+      <div class="badge locked"><span class="medal">🎓</span><b>Trainer</b><br><small>Onboard 3 users</small></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="trainer">
+    <div class="duo">
+      <div class="card"><span class="pill purple">Marketing angle</span><h2 style="margin-top:0">Learn it. Use it. Show it. Teach it.</h2><p style="color:var(--muted)">The product path should make evangelism feel natural. Once a user has visible wins, the app nudges them to share. Once they can repeat the wins, it nudges them to train.</p></div>
+      <div class="card"><span class="pill cyan">Trainer track</span><div class="timeline">
+        <div class="step"><div class="dot">1</div><div><b>Demo a win</b><br><span style="color:var(--muted)">Show a website, automation, report, or prototype.</span></div></div>
+        <div class="step"><div class="dot">2</div><div><b>Guide a beginner</b><br><span style="color:var(--muted)">Help them finish setup and first quests.</span></div></div>
+        <div class="step"><div class="dot">3</div><div><b>Package the workflow</b><br><span style="color:var(--muted)">Turn repeated success into a checklist, skill, or service.</span></div></div>
+      </div></div>
+    </div>
+  </section>
+
+  <footer class="footer wrap">Skeleton prototype • next step: expand the 500 quests, add account sign-in/progress storage, and design the certification path.</footer>
+  <div class="toast" id="toast">Quest complete! XP added ✨</div>
+  <script>
+    const quests=[...document.querySelectorAll('.quest')], xpEl=document.getElementById('xp'), doneEl=document.getElementById('done'), levelEl=document.getElementById('level'), fill=document.getElementById('fill'), pct=document.getElementById('pct'), toast=document.getElementById('toast');
+    function calc(){let xp=0,done=0;quests.forEach(q=>{const checked=q.querySelector('input').checked;q.classList.toggle('done',checked); if(checked){xp+=+q.dataset.xp;done++;}}); const level=Math.min(7,Math.max(1,Math.floor(xp/100)+1)); const p=Math.min(100,Math.round((xp%100))); xpEl.textContent=xp;doneEl.textContent=done;levelEl.textContent=level;fill.style.width=p+'%';pct.textContent=p+'%';document.getElementById('heroBar').style.width=Math.max(18,Math.min(100,xp/4))+'%';}
+    quests.forEach(q=>q.querySelector('input').addEventListener('change',()=>{calc(); if(q.querySelector('input').checked){toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1400)}}));
+    document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');const f=t.dataset.filter;quests.forEach(q=>q.classList.toggle('hidden',f!=='all'&&q.dataset.cat!==f));}));
+    document.getElementById('reset').onclick=()=>{quests.forEach(q=>q.querySelector('input').checked=false);calc()}; calc();
+  </script>
+</body>
+</html>
